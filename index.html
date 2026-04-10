@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIGRIN · Comparativo Costos Arena 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* MIGRIN Brand Colors */
+    --green:       #7DC67E;   /* logo green */
+    --green-dark:  #4DA84E;
+    --green-mid:   #5FB860;
+    --green-glow:  rgba(125,198,126,0.18);
+    --charcoal:    #2C2C2B;   /* logo dark */
+    --charcoal-mid:#3D3D3C;
+    --charcoal-light:#5C5C5B;
+    --surface:     #F6F5F2;
+    --surface2:    #EEECEA;
+    --surface3:    #E2E0DC;
+    --white:       #FFFFFF;
+    --text:        #1A1A18;
+    --text-muted:  #5C5C5B;
+    --text-faint:  #8A8880;
+    --amber:       #C07A1A;
+    --amber-bg:    #FDF0D8;
+    --border:      rgba(44,44,43,0.10);
+    --shadow:      0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+    --shadow-lg:   0 2px 8px rgba(0,0,0,0.09), 0 8px 32px rgba(0,0,0,0.07);
+    --radius:      14px;
+    --radius-sm:   8px;
+  }
+
+  html { font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--charcoal);
+    padding: 0 2rem;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(125,198,126,0.15);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  /* SVG logo replica */
+  .nav-logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+  .nav-title { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+  .nav-subtitle { color: rgba(255,255,255,0.40); font-size: 11px; margin-top: 1px; letter-spacing: 0.03em; text-transform: uppercase; }
+  .nav-badge {
+    background: var(--green-glow);
+    color: var(--green);
+    font-size: 11px; font-weight: 600; padding: 4px 12px;
+    border-radius: 20px; border: 1px solid rgba(125,198,126,0.28);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── LAYOUT ── */
+  main { max-width: 1220px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .page-header { margin-bottom: 2rem; }
+  .page-header h1 { font-size: 26px; font-weight: 600; color: var(--text); }
+  .page-header p { font-size: 14px; color: var(--text-muted); margin-top: 5px; }
+
+  /* ── CONTROLS ── */
+  .controls-panel {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .controls-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .controls-header h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+  .controls-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.5rem;
+  }
+  .control-item label {
+    display: block; font-size: 12px; font-weight: 500;
+    color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.02em;
+  }
+  .control-item .val-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 19px; font-weight: 500;
+    color: var(--text); margin-bottom: 9px;
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .val-unit { font-size: 12px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 4px;
+    background: var(--surface3); border-radius: 2px; outline: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--green); border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--green); cursor: pointer;
+    transition: transform 0.15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.18); }
+  .range-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-faint); margin-top: 4px; }
+
+  /* ── FORMULA CALLOUT ── */
+  .formula-callout {
+    background: linear-gradient(135deg, rgba(125,198,126,0.08) 0%, rgba(44,44,43,0.04) 100%);
+    border: 1px solid rgba(125,198,126,0.25);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .formula-callout .f-icon {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .formula-callout .f-icon svg { width: 13px; height: 13px; fill: white; }
+  .formula-callout .f-text { font-size: 12px; color: var(--text-muted); }
+  .formula-callout .f-text strong { color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+  /* ── KPIs ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .kpi-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .kpi-card:hover { box-shadow: var(--shadow-lg); }
+  .kpi-card::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; border-radius: 2px 0 0 2px;
+  }
+  .kpi-card.green::after  { background: var(--green); }
+  .kpi-card.amber::after  { background: var(--amber); }
+  .kpi-card.gray::after   { background: var(--charcoal-light); }
+  .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-faint); margin-bottom: 6px; }
+  .kpi-value { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 500; color: var(--text); line-height: 1.2; }
+  .kpi-value.green { color: var(--green-dark); }
+  .kpi-value.amber { color: var(--amber); }
+  .kpi-sub { font-size: 11px; color: var(--text-faint); margin-top: 4px; }
+  .kpi-delta {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 500; margin-top: 4px;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .kpi-delta.up { background: rgba(125,198,126,0.15); color: var(--green-dark); }
+
+  /* ── CHART ── */
+  .chart-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 1.5rem;
+    margin-bottom: 1.5rem; box-shadow: var(--shadow);
+  }
+  .chart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 1.25rem;
+  }
+  .chart-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .chart-tabs { display: flex; gap: 4px; background: var(--surface); border-radius: var(--radius-sm); padding: 3px; }
+  .tab-btn {
+    font-size: 12px; font-weight: 500; padding: 5px 14px;
+    border-radius: 6px; border: none; background: transparent;
+    color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active {
+    background: var(--white); color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+  .legend-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .chart-wrap { position: relative; width: 100%; height: 320px; }
+
+  /* ── TABLE ── */
+  .table-card {
+    background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--border); overflow: hidden;
+    margin-bottom: 1.5rem; box-shadow: var(--shadow);
+  }
+  .table-header {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .table-header h2 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .table-hint {
+    font-size: 11px; color: var(--text-faint);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .table-hint .edit-badge {
+    background: rgba(125,198,126,0.12); color: var(--green-dark);
+    font-size: 10px; font-weight: 600; padding: 2px 7px;
+    border-radius: 10px; border: 1px solid rgba(125,198,126,0.2);
+  }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-faint); padding: 10px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th.th-edit { color: var(--green-dark); }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; background: var(--surface); font-weight: 600; }
+  tbody tr:hover:not(:last-child) td { background: rgba(125,198,126,0.04); }
+  .td-mono  { font-family: 'DM Mono', monospace; font-size: 12px; }
+  .td-green { color: var(--green-dark); font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; }
+  .td-amber { color: var(--amber); font-family: 'DM Mono', monospace; font-size: 12px; }
+  .td-muted { color: var(--text-faint); }
+  .pct-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 20px;
+    background: rgba(125,198,126,0.12); color: var(--green-dark);
+    font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace;
+  }
+
+  /* ── EDITABLE DDA INPUT ── */
+  .dda-input {
+    width: 80px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1px solid rgba(125,198,126,0.30);
+    border-radius: 5px;
+    padding: 3px 7px;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    -moz-appearance: textfield;
+  }
+  .dda-input::-webkit-inner-spin-button,
+  .dda-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .dda-input:focus {
+    border-color: var(--green);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(125,198,126,0.15);
+  }
+  .dda-input:hover { border-color: var(--green-mid); }
+  .td-dda { padding-top: 6px; padding-bottom: 6px; }
+
+  /* ── INFO BAR ── */
+  .info-bar {
+    background: var(--charcoal);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    border: 1px solid rgba(125,198,126,0.12);
+  }
+  .info-label { font-size: 11px; color: rgba(255,255,255,0.38); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+  .info-val { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.90); font-family: 'DM Mono', monospace; }
+  .info-val.green { color: var(--green); }
+
+  /* ── RESET BTN ── */
+  .reset-btn {
+    font-size: 11px; font-weight: 500; padding: 5px 14px;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: transparent; color: var(--text-muted);
+    cursor: pointer; transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    margin-left: auto;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .reset-btn:hover { background: var(--surface2); color: var(--text); }
+  .reset-btn svg { width: 12px; height: 12px; }
+
+  /* ── ANIMATE ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .kpi-card { animation: fadeUp 0.4s ease both; }
+  .kpi-card:nth-child(1) { animation-delay: 0.04s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.08s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.12s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.16s; }
+  .kpi-card:nth-child(5) { animation-delay: 0.20s; }
+
+  @media (max-width: 600px) {
+    main { padding: 1rem 1rem 3rem; }
+    .page-header h1 { font-size: 20px; }
+    .kpi-value { font-size: 18px; }
+    nav { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <!-- MIGRIN logo SVG replica -->
+    <svg class="nav-logo-svg" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="17" cy="17" r="15.5" stroke="#5C5C5B" stroke-width="2.5"/>
+      <circle cx="19" cy="15" r="9" fill="#7DC67E"/>
+      <circle cx="12" cy="22" r="4" fill="#3D3D3C"/>
+    </svg>
+    <div>
+      <div class="nav-title">MIGRIN</div>
+      <div class="nav-subtitle">Minería No Metálica</div>
+    </div>
+  </div>
+  <div class="nav-badge">Proyección 2026</div>
+</nav>
+
+<main>
+  <div class="page-header">
+    <h1>Comparativo de costos — Arena Mina</h1>
+    <p>Evaluación económica AM Turco vs AM CCh · Ajusta parámetros e ingresa demanda mensual directamente</p>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls-panel">
+    <div class="controls-header">
+      <div class="controls-dot"></div>
+      <h2>Parámetros interactivos</h2>
+    </div>
+    <div class="controls-grid">
+      <div class="control-item">
+        <label>Rendimiento de planta</label>
+        <div class="val-display"><span id="v-rendimiento">82</span><span class="val-unit">%</span></div>
+        <input type="range" id="r-rendimiento" min="60" max="98" step="1" value="82">
+        <div class="range-labels"><span>60%</span><span>98%</span></div>
+      </div>
+      <div class="control-item">
+        <label>Precio AM Turco ($/t)</label>
+        <div class="val-display"><span class="val-unit">$</span><span id="v-precio-turco">2.529</span></div>
+        <input type="range" id="r-precio-turco" min="1000" max="5000" step="50" value="2529">
+        <div class="range-labels"><span>$1.000</span><span>$5.000</span></div>
+      </div>
+      <div class="control-item">
+        <label>Precio AM CCh ($/t)</label>
+        <div class="val-display"><span class="val-unit">$</span><span id="v-precio-cch">380</span></div>
+        <input type="range" id="r-precio-cch" min="100" max="1500" step="10" value="380">
+        <div class="range-labels"><span>$100</span><span>$1.500</span></div>
+      </div>
+    </div>
+    <!-- Formula callout -->
+    <div class="formula-callout">
+      <div class="f-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 8h12M8 2v12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="f-text">
+        Fórmula activa: <strong>Requerimiento = Demanda ÷ Rendimiento%</strong>
+        &nbsp;— cada vez que ajustes el rendimiento o edites la demanda mensual, el requerimiento se recalcula automáticamente.
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Ahorro anual total</div>
+      <div class="kpi-value green" id="kpi-ahorro-anual">—</div>
+      <div class="kpi-sub">AM CCh vs AM Turco</div>
+      <div class="kpi-delta up" id="kpi-pct-ahorro">—</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Ahorro promedio/mes</div>
+      <div class="kpi-value green" id="kpi-ahorro-mes">—</div>
+      <div class="kpi-sub">Diferencia mensual media</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Costo anual AM Turco</div>
+      <div class="kpi-value amber" id="kpi-total-turco">—</div>
+      <div class="kpi-sub">Acumulado 2026</div>
+    </div>
+    <div class="kpi-card gray">
+      <div class="kpi-label">Costo anual AM CCh</div>
+      <div class="kpi-value" id="kpi-total-cch">—</div>
+      <div class="kpi-sub">Acumulado 2026</div>
+    </div>
+    <div class="kpi-card gray">
+      <div class="kpi-label">Relación de precios</div>
+      <div class="kpi-value" id="kpi-ratio">—</div>
+      <div class="kpi-sub">Veces más caro Turco</div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Costos mensuales proyectados</div>
+      <div class="chart-tabs">
+        <button class="tab-btn active" onclick="setTab('barras',this)">Comparativo</button>
+        <button class="tab-btn" onclick="setTab('ahorro',this)">Ahorro</button>
+        <button class="tab-btn" onclick="setTab('acum',this)">Acumulado</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-sq" style="background:#3D3D3C"></span>AM Turco</span>
+      <span class="legend-item"><span class="legend-sq" style="background:#7DC67E"></span>AM CCh</span>
+      <span class="legend-item"><span class="legend-sq" style="background:#4DA84E"></span>Ahorro</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="mainChart" role="img" aria-label="Gráfico de costos mensuales Arena Mina Turco vs CCh 2026"></canvas>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <div class="table-header">
+      <h2>Detalle mensual 2026</h2>
+      <div class="table-hint">
+        <span class="edit-badge">✎ Editable</span>
+        Haz clic en cualquier celda de DDA para modificar la demanda mensual
+      </div>
+      <button class="reset-btn" onclick="resetDDA()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M13.5 8A5.5 5.5 0 1 1 8 2.5"/>
+          <polyline points="13,2 13.5,5.5 10,5.5"/>
+        </svg>
+        Restablecer demanda
+      </button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th class="th-edit">DDA (t) ✎</th>
+            <th>Requerimiento (t)</th>
+            <th>Costo AM Turco</th>
+            <th>Costo AM CCh</th>
+            <th>Ahorro</th>
+            <th>% Ahorro</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="info-label">Rendimiento planta</div>
+      <div class="info-val green" id="info-rend">82%</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Precio AM Turco</div>
+      <div class="info-val" id="info-pt">$2.529/t</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Precio AM CCh</div>
+      <div class="info-val" id="info-pc">$380/t</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Demanda total anual</div>
+      <div class="info-val green" id="info-dda-total">—</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Requerimiento total anual</div>
+      <div class="info-val" id="info-req-total">—</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Última actualización</div>
+      <div class="info-val" id="info-fecha">—</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DDA_DEFAULT = [0,0,0,4610,5300,5516,5300,6300,4863,5443,0,0];
+
+// Demanda editable — array mutable
+let ddaUser = [...DDA_DEFAULT];
+
+let rendimiento = 82, precioTurco = 2529, precioCCh = 380;
+let currentTab = 'barras';
+let chart;
+
+function fmt(n)  { return '$' + Math.round(n).toLocaleString('es-CL'); }
+function fmtN(n) { return Math.round(n).toLocaleString('es-CL'); }
+
+/* ── CORE CALCULATION ──
+   Requerimiento = Demanda / (Rendimiento / 100)
+*/
+function calcular() {
+  const dda = ddaUser.map(d => Math.max(0, Math.round(d)));
+  const req = dda.map(d => Math.round(d / (rendimiento / 100)));
+  const costoT = req.map(r => r * precioTurco);
+  const costoC = req.map(r => r * precioCCh);
+  const ahorro = costoT.map((t, i) => t - costoC[i]);
+  return { dda, req, costoT, costoC, ahorro };
+}
+
+function updateKPIs(data) {
+  const totalT = data.costoT.reduce((a, b) => a + b, 0);
+  const totalC = data.costoC.reduce((a, b) => a + b, 0);
+  const totalA = data.ahorro.reduce((a, b) => a + b, 0);
+  const pct    = ((totalA / totalT) * 100).toFixed(1);
+  const ratio  = (precioTurco / precioCCh).toFixed(1);
+  const totDDA = data.dda.reduce((a, b) => a + b, 0);
+  const totReq = data.req.reduce((a, b) => a + b, 0);
+
+  document.getElementById('kpi-ahorro-anual').textContent   = fmt(totalA);
+  document.getElementById('kpi-ahorro-mes').textContent     = fmt(totalA / 12);
+  document.getElementById('kpi-total-turco').textContent    = fmt(totalT);
+  document.getElementById('kpi-total-cch').textContent      = fmt(totalC);
+  document.getElementById('kpi-pct-ahorro').textContent     = '▲ ' + pct + '% reducción de costo';
+  document.getElementById('kpi-ratio').textContent          = ratio + 'x';
+
+  document.getElementById('info-rend').textContent          = rendimiento + '%';
+  document.getElementById('info-pt').textContent            = '$' + fmtN(precioTurco) + '/t';
+  document.getElementById('info-pc').textContent            = '$' + fmtN(precioCCh)   + '/t';
+  document.getElementById('info-dda-total').textContent     = fmtN(totDDA) + ' t';
+  document.getElementById('info-req-total').textContent     = fmtN(totReq) + ' t';
+  document.getElementById('info-fecha').textContent         = new Date().toLocaleTimeString('es-CL', {hour:'2-digit',minute:'2-digit'});
+}
+
+function updateTable(data) {
+  const tbody = document.getElementById('tabla-body');
+  tbody.innerHTML = '';
+  let totT=0, totC=0, totA=0, totDDA=0, totReq=0;
+
+  MESES.forEach((m, i) => {
+    totT   += data.costoT[i];
+    totC   += data.costoC[i];
+    totA   += data.ahorro[i];
+    totDDA += data.dda[i];
+    totReq += data.req[i];
+    const pct = ((data.ahorro[i] / data.costoT[i]) * 100).toFixed(1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${m}</td>
+      <td class="td-dda">
+        <input
+          type="number"
+          class="dda-input"
+          value="${data.dda[i]}"
+          min="0" max="999999" step="100"
+          data-idx="${i}"
+          aria-label="Demanda ${m}"
+        >
+      </td>
+      <td class="td-muted td-mono">${fmtN(data.req[i])}</td>
+      <td class="td-amber">${fmt(data.costoT[i])}</td>
+      <td class="td-mono">${fmt(data.costoC[i])}</td>
+      <td class="td-green">${fmt(data.ahorro[i])}</td>
+      <td><span class="pct-badge">${pct}%</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Total row (no input)
+  const pctTotal = ((totA / totT) * 100).toFixed(1);
+  const trTotal  = document.createElement('tr');
+  trTotal.innerHTML = `
+    <td>Total anual</td>
+    <td class="td-mono">${fmtN(totDDA)}</td>
+    <td class="td-mono">${fmtN(totReq)}</td>
+    <td class="td-amber">${fmt(totT)}</td>
+    <td class="td-mono">${fmt(totC)}</td>
+    <td class="td-green">${fmt(totA)}</td>
+    <td><span class="pct-badge">${pctTotal}%</span></td>
+  `;
+  tbody.appendChild(trTotal);
+
+  // Bind input events (live recalc)
+  tbody.querySelectorAll('.dda-input').forEach(input => {
+    input.addEventListener('input', () => {
+      const idx = parseInt(input.dataset.idx);
+      const val = parseFloat(input.value) || 0;
+      ddaUser[idx] = Math.max(0, val);
+      refreshNoTable(); // fast refresh: KPIs + chart, then update only numbers in table
+      updateTableNumbers(calcular());
+    });
+    input.addEventListener('change', () => {
+      const idx = parseInt(input.dataset.idx);
+      const val = parseFloat(input.value) || 0;
+      ddaUser[idx] = Math.max(0, val);
+      refresh();
+    });
+  });
+}
+
+/* Update only numeric cells (req, costs, savings) without rebuilding inputs */
+function updateTableNumbers(data) {
+  const rows = document.querySelectorAll('#tabla-body tr:not(:last-child)');
+  let totT=0, totC=0, totA=0, totDDA=0, totReq=0;
+  rows.forEach((tr, i) => {
+    const cells = tr.querySelectorAll('td');
+    const pct = ((data.ahorro[i] / data.costoT[i]) * 100).toFixed(1);
+    cells[2].textContent = fmtN(data.req[i]);
+    cells[3].textContent = fmt(data.costoT[i]);
+    cells[4].textContent = fmt(data.costoC[i]);
+    cells[5].textContent = fmt(data.ahorro[i]);
+    cells[6].innerHTML   = `<span class="pct-badge">${pct}%</span>`;
+    totT   += data.costoT[i];
+    totC   += data.costoC[i];
+    totA   += data.ahorro[i];
+    totDDA += data.dda[i];
+    totReq += data.req[i];
+  });
+  // update total row
+  const trow = document.querySelector('#tabla-body tr:last-child');
+  if (trow) {
+    const tc = trow.querySelectorAll('td');
+    const pctT = ((totA / totT) * 100).toFixed(1);
+    tc[1].textContent = fmtN(totDDA);
+    tc[2].textContent = fmtN(totReq);
+    tc[3].textContent = fmt(totT);
+    tc[4].textContent = fmt(totC);
+    tc[5].textContent = fmt(totA);
+    tc[6].innerHTML   = `<span class="pct-badge">${pctT}%</span>`;
+  }
+}
+
+function updateChart(data) {
+  const ctx = document.getElementById('mainChart');
+  if (chart) chart.destroy();
+  let cfg;
+  const tickFmt = v => '$' + (v >= 1000000 ? (v/1000000).toFixed(1)+'M' : (v/1000).toFixed(0)+'K');
+
+  if (currentTab === 'barras') {
+    cfg = {
+      type: 'bar',
+      data: {
+        labels: MESES,
+        datasets: [
+          { label: 'AM Turco', data: data.costoT, backgroundColor: '#3D3D3C', borderRadius: 5, borderSkipped: false },
+          { label: 'AM CCh',   data: data.costoC, backgroundColor: '#7DC67E', borderRadius: 5, borderSkipped: false }
+        ]
+      },
+      options: baseOpts(tickFmt)
+    };
+  } else if (currentTab === 'ahorro') {
+    cfg = {
+      type: 'bar',
+      data: {
+        labels: MESES,
+        datasets: [{ label: 'Ahorro mensual', data: data.ahorro, backgroundColor: '#4DA84E', borderRadius: 5, borderSkipped: false }]
+      },
+      options: baseOpts(tickFmt)
+    };
+  } else {
+    const acT=[], acC=[], acA=[];
+    let st=0, sc=0, sa=0;
+    data.costoT.forEach((t,i)=>{ st+=t; sc+=data.costoC[i]; sa+=data.ahorro[i]; acT.push(st); acC.push(sc); acA.push(sa); });
+    cfg = {
+      type: 'line',
+      data: {
+        labels: MESES,
+        datasets: [
+          { label:'AM Turco acum.',  data:acT, borderColor:'#3D3D3C', backgroundColor:'rgba(61,61,60,0.06)',   fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#3D3D3C' },
+          { label:'Ahorro acum.',    data:acA, borderColor:'#4DA84E', backgroundColor:'rgba(77,168,78,0.08)',  fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#4DA84E', borderDash:[6,3] },
+          { label:'AM CCh acum.',    data:acC, borderColor:'#7DC67E', backgroundColor:'rgba(125,198,126,0.08)',fill:true, tension:0.35, pointRadius:3, pointBackgroundColor:'#7DC67E', borderDash:[3,2] }
+        ]
+      },
+      options: baseOpts(tickFmt)
+    };
+  }
+  chart = new Chart(ctx, cfg);
+}
+
+function baseOpts(tickFmt) {
+  return {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#2C2C2B',
+        titleColor: 'rgba(255,255,255,0.65)',
+        bodyColor: '#fff',
+        padding: 10,
+        callbacks: { label: ctx => '  ' + fmt(ctx.raw) }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { font: { size: 11, family: 'DM Sans' }, color: '#8A8880', autoSkip: false, maxRotation: 40 },
+        grid:  { display: false },
+        border:{ color: 'rgba(0,0,0,0.06)' }
+      },
+      y: {
+        ticks:  { callback: tickFmt, font: { size: 11, family: 'DM Mono' }, color: '#8A8880' },
+        grid:   { color: 'rgba(0,0,0,0.05)' },
+        border: { display: false }
+      }
+    }
+  };
+}
+
+/* Full refresh */
+function refresh() {
+  const data = calcular();
+  updateKPIs(data);
+  updateTable(data);
+  updateChart(data);
+}
+
+/* Fast refresh (no table rebuild — preserves input focus) */
+function refreshNoTable() {
+  const data = calcular();
+  updateKPIs(data);
+  updateChart(data);
+}
+
+function setTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  refresh();
+}
+
+function resetDDA() {
+  ddaUser = [...DDA_DEFAULT];
+  refresh();
+}
+
+/* Slider bindings */
+function bindSlider(id, valId, callback, formatter) {
+  const slider  = document.getElementById(id);
+  const display = document.getElementById(valId);
+  slider.addEventListener('input', () => {
+    const v = parseFloat(slider.value);
+    display.textContent = formatter ? formatter(v) : fmtN(v);
+    callback(v);
+    refresh();
+  });
+}
+
+bindSlider('r-rendimiento',   'v-rendimiento',   v => rendimiento  = v, null);
+bindSlider('r-precio-turco',  'v-precio-turco',  v => precioTurco  = v, fmtN);
+bindSlider('r-precio-cch',    'v-precio-cch',    v => precioCCh    = v, fmtN);
+
+refresh();
+</script>
+</body>
+</html>
